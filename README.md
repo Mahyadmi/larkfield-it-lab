@@ -2,7 +2,7 @@
 
 A small company's Windows network, built with scripts: Active Directory, DNS, DHCP, shared folders, Group Policy and 50 invented staff. Approved tickets in [my helpdesk app](https://github.com/Mahyadmi/patchbay) create and disable the accounts automatically.
 
-> **Status:** the scripts are written, and the account tools and ticket automation are tested against a stand-in for Active Directory. Building it on a real Windows Server is the next step. This note will change when that's done.
+> **Status:** the scripts are written. After each push, GitHub checks every command on Windows Server 2025 and runs the DNS, DHCP and shared folder parts for real. The account tools are tested against a stand-in for Active Directory. Building the whole domain on my own server is the next step, and this note will change when that's done.
 
 ```mermaid
 flowchart LR
@@ -22,11 +22,11 @@ flowchart LR
 | `automation/` | Does approved Patchbay tickets |
 | `faults/` | Breaks one of 8 things at random, for troubleshooting practice |
 | `backup/` | Backs up the server, and proves a deleted account can be restored |
-| `tests/` | Runs on Windows PowerShell 5.1 and PowerShell 7 after each push |
+| `tests/` | Runs on Windows PowerShell 5.1, PowerShell 7 and Windows Server 2025 after each push |
 
 ## Start here
 
-1. [Set up the lab](docs/setup.md)
+1. [Set up the lab](docs/setup.md), with a [checklist](docs/checklist.md) to tick off
 2. [Connect the helpdesk](docs/tickets.md)
 3. [Practise faults](docs/faults/README.md)
 

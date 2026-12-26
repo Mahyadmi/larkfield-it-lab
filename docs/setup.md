@@ -14,16 +14,18 @@ You need a Windows 11 PC with 16 GB of memory or more and about 150 GB free. Eve
 
 ## 2. Make the virtual machines
 
-**Windows 11 Pro (Hyper-V).** Turn on Hyper-V in *Turn Windows features on or off* and restart. Then, in PowerShell as administrator:
+**Windows 11 Pro (Hyper-V).** Turn on Hyper-V in *Turn Windows features on or off* and restart. Download this project, unzip it to `C:\larkfield-it-lab`, then in PowerShell as administrator:
 
 ```powershell
+Set-ExecutionPolicy Bypass -Scope Process
+cd C:\larkfield-it-lab
 .\setup\0-New-HyperVLab.ps1 -ServerIso C:\ISO\server.iso -ClientIso C:\ISO\win11.iso
 ```
 
 **Windows 11 Home (VirtualBox).** Install VirtualBox, then run this once in PowerShell:
 
 ```powershell
-& "$env:ProgramFiles\Oracle\VirtualBox\VBoxManage.exe" natnetwork add --netname LarkfieldLab --network "10.20.0.0/24" --enable --dhcp off
+& "$env:ProgramFiles\Oracle\VirtualBox\VBoxManage.exe" natnetwork add --netname LarkfieldLab --network "10.20.0.0/24" --enable --dhcp on
 ```
 
 Create DC01 and PC01 with 4 GB of memory, 2 processors and a 60 GB disk each. Tick *Skip Unattended Installation*. Under *Network*, choose *NAT Network*, then *LarkfieldLab*.
@@ -32,8 +34,17 @@ Create DC01 and PC01 with 4 GB of memory, 2 processors and a 60 GB disk each. Ti
 
 1. Choose **Standard Evaluation (Desktop Experience)** and a custom install.
 2. Set an Administrator password.
-3. The private network has no DHCP yet, so the server is offline until the first script gives it an address. Copy this project into it: in Hyper-V, use *Enhanced session* and paste the folder. In VirtualBox, use *Devices > Shared Folders* after you install Guest Additions.
-4. Put the project in `C:\larkfield-it-lab`, open PowerShell as administrator, and run:
+3. Put this project in `C:\larkfield-it-lab` on the server.
+
+   **Hyper-V:** the server has no internet yet, so copy the project in from your PC. In PowerShell as administrator on the PC:
+
+   ```powershell
+   $server = New-PSSession -VMName DC01 -Credential Administrator
+   Copy-Item C:\larkfield-it-lab C:\ -Recurse -ToSession $server
+   ```
+
+   **VirtualBox:** the server is already online. Open this page in Edge on the server, choose *Code > Download ZIP*, and unzip it.
+4. On the server, open PowerShell as administrator and run these one at a time:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned
@@ -46,16 +57,22 @@ cd C:\larkfield-it-lab
 
 After the first restart, run Windows Update and check that Windows is activated. An evaluation server that isn't activated within 10 days starts shutting itself down.
 
+**VirtualBox only:** before the third script, turn off VirtualBox's own DHCP on your PC, because DC01 takes over that job:
+
+```powershell
+& "$env:ProgramFiles\Oracle\VirtualBox\VBoxManage.exe" natnetwork modify --netname LarkfieldLab --dhcp off
+```
+
 Take a checkpoint (Hyper-V) or snapshot (VirtualBox) after each step, with the machine turned off.
 
 **Check it:** the last script ends with a table. Every line should say OK.
 
 ## 4. Join PC01
 
-1. Start PC01 after DC01 is running. During setup choose *Domain join instead* and make a local account.
-2. Copy the project in, then run `.\setup\4-Join-Client.ps1` as administrator.
+1. Start PC01 after DC01 is running. During setup choose *Domain join instead* and make a local account called `labadmin` with a password.
+2. Copy the project in the same way as before (in Hyper-V, use `-VMName PC01 -Credential labadmin`). Then run `Set-ExecutionPolicy Bypass -Scope Process` and `.\setup\4-Join-Client.ps1` as administrator.
 3. On DC01, run `Import-Module .\module\Larkfield; Reset-LabPassword tsingh`.
-4. Sign in to PC01 as `LARKFIELD\tsingh` with the temporary password, and choose a new one.
+4. Sign in to PC01 as `LARKFIELD\tsingh` with the temporary password, and choose a new one. In Hyper-V, first untick *View > Enhanced session*, because ordinary staff aren't allowed to sign in that way.
 
 **Check it:** `\\DC01\Sales` opens, and `\\DC01\Finance` doesn't.
 

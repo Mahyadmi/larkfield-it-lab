@@ -12,7 +12,19 @@ $root = Split-Path $PSScriptRoot
 $lab = Import-PowerShellDataFile "$root\config\lab.psd1"
 Import-Module ActiveDirectory, GroupPolicy
 Import-Module "$root\module\Larkfield" -Force
-$dn = (Get-ADDomain).DistinguishedName
+
+# After a restart, the directory needs a few minutes before it answers.
+$domain = $null
+for ($try = 1; -not $domain; $try++) {
+    try { $domain = Get-ADDomain; Get-GPO -All | Out-Null }
+    catch {
+        $domain = $null
+        if ($try -ge 30) { throw "The directory isn't answering. Did 2-Install-Domain.ps1 finish? $($_.Exception.Message)" }
+        Write-Host 'Waiting for the directory to start...'
+        Start-Sleep 10
+    }
+}
+$dn = $domain.DistinguishedName
 $top = "OU=$($lab.Company),$dn"
 
 function Add-OU([string]$Name, [string]$Path) {
