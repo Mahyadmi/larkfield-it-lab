@@ -1,0 +1,51 @@
+EmployeeId,FirstName,LastName,Department,JobTitle
+1001,Grace,Holloway,Finance,Finance Manager
+1002,Daniel,Okafor,Finance,Management Accountant
+1003,Meera,Patel,Finance,Payroll Officer
+1004,Lewis,Barton,Finance,Accounts Assistant
+1005,Sofia,Marchetti,Finance,Credit Controller
+1006,Hannah,Preece,Finance,Purchase Ledger Clerk
+1007,Callum,Reid,Finance,Finance Assistant
+1008,Naomi,Clarke,Human Resources,HR Manager
+1009,Yusuf,Demir,Human Resources,HR Adviser
+1010,Beth,Lawton,Human Resources,Recruitment Officer
+1011,Oscar,Lindqvist,Human Resources,Training Coordinator
+1012,Amara,Nwosu,Human Resources,HR Assistant
+1013,Priya,Raman,IT,IT Manager
+1014,Tom,Ashworth,IT,Systems Administrator
+1015,Leila,Farah,IT,IT Support Technician
+1016,Ben,Whitlock,IT,IT Support Technician
+1017,Kasia,Nowak,IT,Web Developer
+1018,Joel,Sandford,Marketing,Marketing Manager
+1019,Freya,Lindley,Marketing,Content Editor
+1020,Marco,Vitale,Marketing,Graphic Designer
+1021,Chloe,Adeyemi,Marketing,Social Media Officer
+1022,Isaac,Thornley,Marketing,Events Coordinator
+1023,Ruby,Fenwick,Marketing,Marketing Assistant
+1024,Martin,Eccles,Operations,Operations Manager
+1025,Aisha,Rahman,Operations,Shift Supervisor
+1026,Peter,Gould,Operations,Shift Supervisor
+1027,Ewa,Zielinska,Operations,Stock Controller
+1028,Darren,Colclough,Operations,Transport Planner
+1029,Simone,Baptiste,Operations,Quality Inspector
+1030,Jack,Tunnicliffe,Operations,Warehouse Operative
+1031,Mateus,Rocha,Operations,Warehouse Operative
+1032,Kelly,Shaw,Operations,Warehouse Operative
+1033,Ivan,Petrov,Operations,Warehouse Operative
+1034,Ryan,Machin,Operations,Warehouse Operative
+1035,Linda,Boothroyd,Operations,Facilities Officer
+1036,Farid,Karimi,Operations,Buyer
+1037,Rosa,Delgado,Operations,Health and Safety Officer
+1038,Wei,Zhang,Operations,Operations Analyst
+1039,Victoria,Hulme,Sales,Sales Manager
+1040,Samuel,Osei,Sales,Account Manager
+1041,Ella,Morton,Sales,Account Manager
+1042,George,Pickering,Sales,Sales Executive
+1043,Nadia,Haddad,Sales,Sales Executive
+1044,Liam,O'Connor,Sales,Sales Executive
+1045,Tara,Singh,Sales,Customer Service Adviser
+1046,Dylan,Hughes,Sales,Customer Service Adviser
+1047,Maja,Horvat,Sales,Customer Service Adviser
+1048,Connor,Bailey,Sales,Customer Service Adviser
+1049,Ella,Morton,Sales,Sales Administrator
+1050,Jasmine,Cole,Sales,Business Development Officer
