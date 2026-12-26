@@ -21,3 +21,11 @@ jobs:
           Install-Module Pester -RequiredVersion 4.10.1 -Scope CurrentUser -Force -SkipPublisherCheck
       - name: Test
         run: ./tests/Run-Tests.ps1
+
+  # Uses the real Windows Server tools, and runs the parts that don't need a domain.
+  server:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./tests/Test-OnServer.ps1
