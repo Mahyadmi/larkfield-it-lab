@@ -9,14 +9,15 @@ jobs:
       fail-fast: false
       matrix:
         shell: [powershell, pwsh]   # 5.1, which Windows Server uses, and 7
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
-        shell: ${{ matrix.shell }}
         run: |
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
           Install-Module Pester -RequiredVersion 4.10.1 -Scope CurrentUser -Force -SkipPublisherCheck
       - name: Test
-        shell: ${{ matrix.shell }}
         run: ./tests/Run-Tests.ps1
