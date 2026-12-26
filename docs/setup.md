@@ -2,6 +2,8 @@
 
 You need a Windows 11 PC with 16 GB of memory or more and about 150 GB free. Everything runs in virtual machines on a private network, so it can't affect your home network.
 
+When you download this project from GitHub with *Code > Download ZIP*, the unzipped folder is called `larkfield-it-lab-main`. Rename it to `larkfield-it-lab` and put it directly in `C:\`, so that `C:\larkfield-it-lab\setup` exists.
+
 | Machine | Job | Address |
 |---|---|---|
 | DC01 | Windows Server: directory, DNS, DHCP, shared folders | 10.20.0.10 |
